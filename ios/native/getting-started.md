@@ -177,19 +177,19 @@ Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소
 
 ### 1-4. 타 네트워크 SDK 버전 정보
 
-2026-11-04 CocoaPods 명세와 공식 SPM 태그 확인 기준입니다. 어댑터 버전과 아래 네트워크 SDK 허용 범위를 함께 적용하세요.
+2026-12-09 CocoaPods 명세와 공식 SPM 태그 확인 기준입니다. 어댑터 버전과 아래 네트워크 SDK 허용 범위를 함께 적용하세요.
 
 | Adapter SDK | 어댑터 버전 (Pods / SPM) | 네트워크 SDK | 네트워크 SDK 허용 범위 (Pods) | 최소 Mediation | 비고 |
 |---|---|---|---|---|---|
 | `AdMixerMediationGAM` | 1.2.9 / 1.2.10 | Google-Mobile-Ads-SDK | `12.7.0` 이상 &#126; `13.10` 미만 | 2.6.0 | SPM 1.2.10은 `12.7.0` 이상 &#126; `13.13` 미만(iPhone Duo 지원 13.11.0 포함). CocoaPods 1.2.10은 등록 후 반영 |
 | `AdMixerMediationAdFit` | 1.1.5 / 2.0.1 | AdFitSDK | `3.14.7` 이상 &#126; `3.18.6` 미만 | 2.4.5 (SPM 2.0.1은 2.6.1) | Pods 최소 iOS 14. SPM 2.0.1은 최소 iOS 15, AdFitSDK `3.18.6` 이상 &#126; `3.23` 미만. CocoaPods는 1.1.x가 마지막 |
-| `AdMixerMediationPangle` | 1.2.7 / 1.2.8 | Ads-Global | `7.4.0.8` 이상 &#126; `8.2.2` 미만 | 2.6.0 | SPM 1.2.8은 `7.4.1` 이상 &#126; `8.4.1` 미만(iOS 27 크래시 수정판 8.4.0.7 포함). CocoaPods 1.2.8은 등록 후 반영 |
+| `AdMixerMediationPangle` | 1.2.7 / 1.2.9 | Ads-Global | `7.4.0.8` 이상 &#126; `8.2.2` 미만 | 2.6.0 | SPM 1.2.9는 `7.4.1` 이상 &#126; `8.5.1` 미만(8.5.0.5 포함, iOS 27 크래시 수정판 8.4.0.7 포함). 1.2.8 이후는 SPM으로만 제공 |
 | `AdMixerMediationUnityAds` | 1.1.3 / 1.1.3 | UnityAds | `4.15.1` 이상 &#126; `4.16.6` 미만 | 2.4.2 | |
 | `AdMixerMediationAppLovin` | 1.1.5 / 1.1.5 | AppLovinSDK | `13.3.1` 이상 &#126; `13.5.2` 미만 | 2.4.5 | 기본 WithCore 구성 |
 | `AdMixerMediationNAM` | 1.3.5 / 1.3.5 | NAMSDK | `8.0` 이상 &#126; `8.23` 미만 | 2.5.0 | |
 | `AdMixerMediationTeads` | 1.1.2 / 1.1.2 | TeadsSDK | `6.2` 이상 &#126; `7.0` 미만 | 2.4.5 | 최소 iOS 14, Xcode 26+ |
 
-SPM은 벤더 패키지의 태그 체계를 사용하므로 일부 범위가 CocoaPods와 다릅니다. Pangle은 `7.4.1-release.1` 이상 `8.2.2-release.0` 미만, NAM은 `8.20.0` 이상 `8.23.0` 미만입니다. UnityAds SPM 패키지는 네트워크 SDK `4.16.4` 바이너리를 고정합니다.
+SPM은 벤더 패키지의 태그 체계를 사용하므로 일부 범위가 CocoaPods와 다릅니다. Pangle은 `7.4.1-release.1` 이상 `8.5.1-release.0` 미만, NAM은 `8.20.0` 이상 `8.23.0` 미만입니다. UnityAds SPM 패키지는 네트워크 SDK `4.16.4` 바이너리를 고정합니다.
 
 > 호스트 앱과 모든 의존성의 버전 제약을 동시에 만족하는 조합을 선택합니다. 항상 더 낮은 버전이 선택되는 것은 아닙니다. 허용 범위가 겹치지 않으면 의존성 해결에 실패합니다. 기존 `Podfile.lock`이나 `Package.resolved`가 있으면 잠긴 버전을 유지할 수 있으므로 업데이트 후 실제 해석 버전을 확인하세요.
 

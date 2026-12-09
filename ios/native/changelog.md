@@ -1,6 +1,14 @@
 # 릴리즈 노트
 
 
+## AdMixerMediationPangle v1.2.9 (2026-12-09)
+
+- Pangle SDK(Ads-Global) 허용 범위의 상한을 **`8.5.1` 미만**으로 넓혔습니다 (기존 `8.4.1` 미만, 하한은 그대로) — Pangle SDK 8.5.0.5 를 사용할 수 있습니다. SPM 으로는 `AdsGlobalPackage` `8.5.0-release.5` 입니다
+- 필요한 Mediation 버전은 v1.2.8 과 같은 **v2.6.0 이상**입니다
+- **SPM 으로만 제공합니다.** Pangle SDK 8.4.1 이상은 CocoaPods 에 등록되지 않았고, CocoaPods Trunk 도 2026-12-02 부터 새 버전을 받지 않습니다
+
+---
+
 ## AdMixerMediationPangle v1.2.8 (2026-11-04)
 
 - Pangle SDK(Ads-Global) 허용 범위의 상한을 **`8.4.1` 미만**으로 넓혔습니다 (기존 `8.2.2` 미만, 하한은 그대로) — iOS 27 환경 크래시가 수정된 Pangle SDK 8.4.0.7 을 사용할 수 있습니다. SPM 으로는 `AdsGlobalPackage` `8.4.0-release.7` 입니다
