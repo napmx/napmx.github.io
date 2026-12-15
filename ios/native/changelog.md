@@ -1,6 +1,21 @@
 # 릴리즈 노트
 
 
+## v2.7.0 (2026-12-15)
+
+- **SPM 으로만 제공합니다.** CocoaPods 는 v2.6.1 이 마지막입니다
+- Teads 인라인 동영상 콜백 변경
+   - `onSuccessShowVideo` 를 광고가 실제로 노출될 때 전달합니다. 광고 영역이 화면에 보이지 않으면 오지 않습니다
+   - 로드 후 광고가 실패하면 `onFailShowVideo(error:)` 를 전달합니다
+- 클릭 로그를 클릭할 때마다 집계합니다 (앱의 클릭 콜백은 변경 없음)
+- 광고 로드 중 `load()` 중복 호출 처리 등 안정성 개선
+- 어댑터 버전 업데이트
+   - AdMixerMediationNAM v1.3.6 — 배너 노출 집계 개선, 전면 광고 표시 실패 콜백 전달 (**Mediation v2.6.0 이상**)
+   - AdMixerMediationTeads v1.1.3 — 노출 시점 변경 (**Mediation v2.7.0 이상**)
+   - AdMixerMediationAdFit v2.0.2 — 전면 광고 바깥 영역을 눌러도 클릭으로 처리하지 않음 (Mediation v2.6.1 이상)
+
+---
+
 ## AdMixerMediationPangle v1.2.9 (2026-12-09)
 
 - Pangle SDK(Ads-Global) 허용 범위의 상한을 **`8.5.1` 미만**으로 넓혔습니다 (기존 `8.4.1` 미만, 하한은 그대로) — Pangle SDK 8.5.0.5 를 사용할 수 있습니다. SPM 으로는 `AdsGlobalPackage` `8.5.0-release.5` 입니다
