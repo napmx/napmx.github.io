@@ -10,7 +10,6 @@
 > |---|---|
 > | `admixer-ssp` (코어) | **2.7.0** |
 > | `admixer-admanager` · `admixer-naveradmanager` | **2.2.2** |
-> | `admixer-moloco` (신규, beta) | **0.1.0** |
 > | `admixer-bom` | **2026.12.01** |
 > | 그 밖의 어댑터·`admixer-interactive`·`admixer-compose`·`admixer-unity-nativeadlayout` | 변경 없음 |
 >
@@ -28,10 +27,6 @@
 - Google AdManager 커스텀 네이티브에서 클릭 콜백이 중복으로 오던 문제를 수정했습니다.
 - 동영상 광고 '더보기' 버튼의 표시·클릭 처리를 수정했습니다.
 - `AdMixer.setObject(AdMixer.AX_OBJ_MEDIA_KEY, ...)`로 매체 키를 바꿔도 적용되지 않던 문제를 수정했습니다. 이 호출을 사용 중인 앱은 설정한 키 값을 확인해 주세요.
-
-### 추가
-
-- Moloco 어댑터(`admixer-moloco` 0.1.0, beta). 사용하려면 [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)로 문의해 주세요.
 
 ---
 
