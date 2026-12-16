@@ -1,7 +1,7 @@
 # nap mx iOS SDK 연동 가이드
 
 > **최소 지원 OS**: iOS 13.0 이상, Xcode 16 이상 (Teads 어댑터 사용 시 Xcode 26 이상)  
-> **설치 방식**: CocoaPods, Swift Package Manager(SPM) 지원  
+> **설치 방식**: Swift Package Manager(SPM). CocoaPods는 Mediation 2.6.1이 마지막  
 > **문의**: [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)
 
 ---
@@ -33,7 +33,7 @@
 
 ## 빠른 시작
 
-1. [SDK 시작하기](/ios/native/getting-started) — CocoaPods/SPM 설치, 초기화
+1. [SDK 시작하기](/ios/native/getting-started) — SPM 설치, 초기화
 2. [배너 구현](/ios/native/banner) — 첫 번째 광고 노출
 3. [샘플 프로젝트](#샘플-프로젝트) — 완성된 예제 코드 확인
 

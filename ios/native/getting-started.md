@@ -3,7 +3,7 @@
 iOS 앱에 연동하기 위한 가이드 문서이며 nap mx Mediation을 지원합니다.
 
 > 최신 버전의 Admixer SDK와 최신 버전의 Xcode 사용을 권장합니다.  
-> Admixer iOS SDK는 **iOS 13.0 이상**, **Xcode 16 이상**(Teads 어댑터 사용 시 Xcode 26 이상)에서 동작하며 CocoaPods와 SPM을 이용한 설치를 지원합니다.  
+> Admixer iOS SDK는 **iOS 13.0 이상**, **Xcode 16 이상**(Teads 어댑터 사용 시 Xcode 26 이상)에서 동작하며 SPM으로 설치합니다.  
 > 연동 및 이용 방법 문의: [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)
 
 ---
@@ -58,21 +58,46 @@ SDK를 연동하기 전에 앱 스토어에 출시된 아래 앱들을 설치해
 
 2026-12-15 배포 저장소 확인 기준입니다. Mediation 2.7.0은 Core **1.5.1 이상**이 필요합니다. **Mediation 2.7.0부터 SPM으로만 제공하며**, CocoaPods는 아래 버전이 마지막입니다.
 
-| 구성 | CocoaPods | SPM 태그 |
+| 구성 | SPM 태그 | CocoaPods (마지막 버전) |
 |---|---|---|
-| Mediation | `AdMixerMediation` 2.6.1 | `iOS-SSP-Mediation-SPM` 2.7.0 |
-| Core | `AdMixer` 1.6.0 | `iOS-SSP-SPM` v1.6.1 |
+| Mediation | `iOS-SSP-Mediation-SPM` 2.7.0 | `AdMixerMediation` 2.6.1 |
+| Core | `iOS-SSP-SPM` v1.6.1 | `AdMixer` 1.6.0 |
 
-### 1-1. CocoaPods를 통한 설치
+### 1-1. SPM을 통한 설치
 
-CocoaPods가 없는 경우 설치 후 초기화합니다.
+nap mx Mediation과 미디에이션에 추가할 네트워크 SDK를 각각 추가합니다.
 
-```bash
-sudo gem install cocoapods
-pod init
-```
+**Project > Package Dependencies 탭** 이동 후 아래 패키지를 추가합니다.
 
-초기화 시 생성된 `Podfile`에 nap mx Mediation과 미디에이션에 추가할 네트워크 SDK를 아래와 같이 추가합니다.
+| 패키지 | 설명 | Repository URL |
+|--------|------|----------------|
+| nap mx Mediation (`AdMixerMediation`) | 필수 | `https://github.com/Nasmedia-Tech/iOS-SSP-Mediation-SPM.git` |
+| nap mx Core (`AdMixer`) | 자동 설치 — Mediation 패키지 추가 시 함께 설치되므로 별도 추가 불필요 (Mediation 2.7.0 → Core 1.5.1 이상) | `https://github.com/Nasmedia-Tech/iOS-SSP-SPM.git` |
+| Google AdManager | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-GAM-SPM.git` |
+| Kakao AdFit | 선택 — 2.0.x는 iOS 15 이상, 버전 규칙으로 추가(브랜치 지정 금지) | `https://github.com/Nasmedia-Tech/iOS-SSP-AdFit-SPM.git` |
+| Pangle | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-Pangle-SPM.git` |
+| Unity Ads | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-UnityAds-SPM.git` |
+| AppLovin | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-AppLovin-SPM.git` |
+| Naver AdManager | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-NAM-SPM` |
+| Teads | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-Teads-SPM.git` |
+
+> `iOS-SSP-Mediation-SPM` 패키지는 nap mx Core(`iOS-SSP-SPM`)를 의존성으로 포함하므로 Mediation 패키지만 추가하면 Core(`AdMixer`)도 자동으로 설치됩니다. Mediation 2.6.0부터 적용되며 2.5.x 이하를 사용하는 경우에는 Core 패키지를 직접 추가해야 합니다.
+
+> Unity Ads를 nap mx Mediation과 함께 사용하는 경우, Google SDK 입찰 광고 소스에서 Unity Ads를 중복으로 추가할 수 없습니다.
+
+### 1-2. 기존 CocoaPods 사용 앱
+
+이미 배포된 버전은 계속 설치할 수 있지만 새 버전은 등록되지 않습니다. 신규 연동은 SPM을 사용하고, 기존 앱도 SPM으로 전환하는 것을 권장합니다.
+
+**SPM으로 전환하기**
+
+1. `Podfile`에서 `AdMixer`로 시작하는 pod과 `GoogleMobileAdsMediation`으로 시작하는 pod을 모두 지우고 `pod install`을 실행합니다.
+2. 1-1의 패키지를 추가합니다. Google SDK 입찰 광고 소스를 쓰는 경우 1-3의 SPM 패키지도 추가합니다.
+3. 네트워크 SDK 버전을 직접 고정한 경우 1-4의 SPM 허용 범위에 맞춥니다. Naver AdManager는 NAMSDK `8.20.0` 이상이 필요합니다.
+
+> 같은 네트워크 SDK를 CocoaPods와 SPM으로 동시에 추가하지 마세요. SDK가 중복으로 포함될 수 있습니다.
+
+**CocoaPods를 유지하는 경우**
 
 ```ruby
 target 'MyApp' do
@@ -95,28 +120,6 @@ pod를 업데이트합니다.
 pod install --repo-update
 ```
 
-### 1-2. SPM을 통한 설치
-
-nap mx Mediation과 미디에이션에 추가할 네트워크 SDK를 각각 추가합니다.
-
-**Project > Package Dependencies 탭** 이동 후 아래 패키지를 추가합니다.
-
-| 패키지 | 설명 | Repository URL |
-|--------|------|----------------|
-| nap mx Mediation (`AdMixerMediation`) | 필수 | `https://github.com/Nasmedia-Tech/iOS-SSP-Mediation-SPM.git` |
-| nap mx Core (`AdMixer`) | 자동 설치 — Mediation 패키지 추가 시 함께 설치되므로 별도 추가 불필요 (Mediation 2.7.0 → Core 1.5.1 이상) | `https://github.com/Nasmedia-Tech/iOS-SSP-SPM.git` |
-| Google AdManager | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-GAM-SPM.git` |
-| Kakao AdFit | 선택 — 2.0.x는 iOS 15 이상, 버전 규칙으로 추가(브랜치 지정 금지) | `https://github.com/Nasmedia-Tech/iOS-SSP-AdFit-SPM.git` |
-| Pangle | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-Pangle-SPM.git` |
-| Unity Ads | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-UnityAds-SPM.git` |
-| AppLovin | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-AppLovin-SPM.git` |
-| Naver AdManager | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-NAM-SPM` |
-| Teads | 선택 | `https://github.com/Nasmedia-Tech/iOS-SSP-Teads-SPM.git` |
-
-> `iOS-SSP-Mediation-SPM` 패키지는 nap mx Core(`iOS-SSP-SPM`)를 의존성으로 포함하므로 Mediation 패키지만 추가하면 Core(`AdMixer`)도 자동으로 설치됩니다. Mediation 2.6.0부터 적용되며 2.5.x 이하를 사용하는 경우에는 Core 패키지를 직접 추가해야 합니다. CocoaPods도 `pod 'AdMixerMediation'`만 추가하면 `AdMixer`가 함께 설치됩니다.
-
-> Unity Ads를 nap mx Mediation과 함께 사용하는 경우, Google SDK 입찰 광고 소스에서 Unity Ads를 중복으로 추가할 수 없습니다.
-
 ### 1-3. Google 네트워크 - SDK 입찰 광고 소스 설정
 
 Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소스 라이브러리를 모두 추가해야 수익을 최대로 낼 수 있습니다.
@@ -124,7 +127,7 @@ Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소
 * [Google 공식 가이드 — 네트워크 선택](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/choose-networks?hl=ko&_gl=1*1mk7mlq*_up*MQ..*_ga*NDk3NjA1MDI0LjE3ODcxODk2MzQ.*_ga_SM8HXJ53K2*czE3ODcxODk2MzMkbzEkZzAkdDE3ODcxODk2MzMkajYwJGwwJGgw)
 **추가해야 할 광고 소스 (모두 추가 권장)**
 
-**CocoaPods** — Podfile에 추가
+**CocoaPods** — 기존 CocoaPods 사용 앱만 해당
 
 | Pod | 네트워크 |
 |-----|---------|
@@ -181,7 +184,7 @@ Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소
 
 | Adapter SDK | 어댑터 버전 (Pods / SPM) | 네트워크 SDK | 네트워크 SDK 허용 범위 (Pods) | 최소 Mediation | 비고 |
 |---|---|---|---|---|---|
-| `AdMixerMediationGAM` | 1.2.9 / 1.2.10 | Google-Mobile-Ads-SDK | `12.7.0` 이상 &#126; `13.10` 미만 | 2.6.0 | SPM 1.2.10은 `12.7.0` 이상 &#126; `13.13` 미만(iPhone Duo 지원 13.11.0 포함). CocoaPods 1.2.10은 등록 후 반영 |
+| `AdMixerMediationGAM` | 1.2.9 / 1.2.10 | Google-Mobile-Ads-SDK | `12.7.0` 이상 &#126; `13.10` 미만 | 2.6.0 | SPM 1.2.10은 `12.7.0` 이상 &#126; `13.13` 미만(iPhone Duo 지원 13.11.0 포함). 1.2.10 이후는 SPM으로만 제공 |
 | `AdMixerMediationAdFit` | 1.1.5 / 2.0.2 | AdFitSDK | `3.14.7` 이상 &#126; `3.18.6` 미만 | 2.4.5 (SPM 2.0.2는 2.6.1) | Pods 최소 iOS 14. SPM 2.0.2는 최소 iOS 15, AdFitSDK `3.18.6` 이상 &#126; `3.23` 미만. CocoaPods는 1.1.x가 마지막 |
 | `AdMixerMediationPangle` | 1.2.7 / 1.2.9 | Ads-Global | `7.4.0.8` 이상 &#126; `8.2.2` 미만 | 2.6.0 | SPM 1.2.9는 `7.4.1` 이상 &#126; `8.5.1` 미만(8.5.0.5 포함, iOS 27 크래시 수정판 8.4.0.7 포함). 1.2.8 이후는 SPM으로만 제공 |
 | `AdMixerMediationUnityAds` | 1.1.3 / 1.1.3 | UnityAds | `4.15.1` 이상 &#126; `4.16.6` 미만 | 2.4.2 | |
