@@ -4,6 +4,19 @@ Flutter 플러그인(`nap_mx_flutter`)은 Git 태그로 배포합니다. 설치�
 
 ---
 
+## v0.1.12 (2026-12-17)
+
+| 네이티브 구성 | 버전 |
+|---|---|
+| Android Core / BOM | **2.7.0** / **2026.12.01** |
+| iOS Mediation | **2.7.0** (SPM) / 2.6.1 (CocoaPods, 변경 없음) |
+| iOS Core | **1.6.1** (SPM) / 1.5.1 (CocoaPods, 변경 없음) |
+
+- Android·iOS 네이티브 SDK를 업데이트했습니다. 변경 내용은 [Android 릴리즈 노트](/android/native/changelog)와 [iOS 릴리즈 노트](/ios/native/changelog)를 참고하세요. 클릭·노출 수치가 이전과 달라질 수 있습니다.
+- **연동 주의 (iOS)**: iOS SDK는 Mediation 2.7.0부터 SPM으로만 제공합니다. CocoaPods 지원은 `v0.2.0`에서 제거할 예정이니 SPM으로 전환해 주세요.
+
+---
+
 ## v0.1.11 (2026-11-10)
 
 | 네이티브 구성 | 버전 |
