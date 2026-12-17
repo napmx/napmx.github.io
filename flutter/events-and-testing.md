@@ -33,7 +33,7 @@ Future<void> stopAdMonitoring() => allAdEvents.cancel();
 | `showFailed` | 표시 실패. 인라인 뷰도 전달하며, 전면 광고가 화면에 뜨기 전 실패하면 플러그인이 광고를 바로 해제 (`v0.1.8` 이상) | controller 해제 후 필요 시 새 요청 |
 | `clicked` | SDK 클릭 콜백 | 클릭 기록 |
 | `completed` | 동영상 완료 | 리워드 지급 근거로 사용하지 않음 |
-| `skipped` | 동영상 건너뜀 | 화면 상태 복구 |
+| `skipped` | 동영상 건너뜀. 인라인 동영상과 일부 네트워크 리워드에서만 전달되며, 전면 동영상은 전달되지 않음(닫기 버튼으로 닫히고 `closed`만 전달) | 화면 상태 복구 |
 | `rewarded` | SDK 보상 콜백 | `transactionId` 기준 1회 지급 |
 | `closed` | 전체 화면 광고 닫힘 | 원래 화면 상태 복구 |
 | `cancelled` | 요청 취소 | 필요 시 새 controller 생성 |

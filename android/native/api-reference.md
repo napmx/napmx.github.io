@@ -280,7 +280,7 @@ public abstract class AdListener {
 | `CLICK` | `onAdClicked()` | 광고 소재 또는 링크 클릭 | 전체 |
 | `CLOSE` | `onAdClosed()` | 광고 창 닫힘 | 전면, 동영상, 리워드 |
 | `COMPLETION` | `onAdCompleted()` | 동영상 재생 완료 | 동영상, 리워드 |
-| `SKIPPED` | `onAdSkipped()` | Skip 버튼 클릭 | 동영상, 리워드 |
+| `SKIPPED` | `onAdSkipped()` | Skip 버튼 클릭 | 인라인 동영상, 리워드(일부 네트워크) |
 | `EARNEDREWARD` | `onAdRewarded()` | 리워드 획득 (동영상 시청 완료) | 리워드 |
 
 > ℹ️ 좌측 `AdEvent` 상수명은 **구(v1.x) 기준**입니다. v2.0.0에서 `AdEvent`는 **SDK 내부 전용**으로 전환되었고, 내부적으로 `COMPLETION`은 `COMPLETE`로 리네임되었습니다. 앱은 `AdEvent`를 직접 참조하지 않고 위의 이름 있는 메서드만 override합니다.
@@ -299,11 +299,11 @@ public abstract class AdListener {
 | `onAdClosed` (`onAdDismissedFullScreenContent`) | — | — | ✅ | — ³ | ✅ | ✅ |
 | `onAdShowFailed` (`onAdFailedToShowFullScreenContent`) | — | — | ✅ | — | ✅ | ✅ |
 | `onAdCompleted` | — | — | — | ✅ | ✅ | ✅ |
-| `onAdSkipped` ² | — | — | — | ✅ | ✅ ² | ✅ ² |
+| `onAdSkipped` ² | — | — | — | ✅ | — | ✅ ² |
 | `onAdRewarded` / `onUserEarnedReward` | — | — | — | — | — | ✅ |
 
 ¹ 전면·리워드·전면 동영상은 정적 `loadAd()`의 `AMMxxxLoadCallback`(`onSuccessLoadXxx`/`onFailLoadXxx`)으로 로드 결과를 받습니다.
-² **전면 동영상·리워드의 `onAdSkipped`는 `FullScreenContentCallback`에 없습니다.** 스킵이 필요하면 `ad.setAdListener(AdListener)`로 등록하세요(`setFullScreenContentCallback`과 **동일 슬롯 공유 = 택1**). 인라인 동영상은 `AdListener`로 바로 받습니다.
+² **리워드의 `onAdSkipped`는 `FullScreenContentCallback`에 없습니다.** 스킵이 필요하면 `ad.setAdListener(AdListener)`로 등록하세요(`setFullScreenContentCallback`과 **동일 슬롯 공유 = 택1**). 일부 네트워크가 스킵을 통지할 때만 오며, nap mx 직광고 리워드는 끝까지 시청하는 형식이라 오지 않습니다. **전면 동영상은 `onAdSkipped`가 오지 않습니다** — 닫기(X) 버튼으로 닫히며 닫힘 콜백만 옵니다. 인라인 동영상은 `AdListener`로 바로 받습니다.
 ³ 인라인 동영상은 화면 안 View라 닫힘 콜백이 없습니다(SDK 2.5.0+). Skip 시 `onAdSkipped`만 전달되고 광고 뷰가 컨테이너에서 제거됩니다.
 
 > ℹ️ 인라인(배너·네이티브·인라인 동영상)은 `onAdShowFailed`가 발생하지 않습니다 — 표시 단계 실패는 풀스크린 전용이며, 로드 실패는 `onFailedToReceiveAd`로 처리합니다.

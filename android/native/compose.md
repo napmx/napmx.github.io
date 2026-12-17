@@ -220,7 +220,7 @@ fun VideoScreen() {
 | `onAdClicked` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `onAdClosed` | – | – | ✅ | ✅ | ✅ |
 | `onAdCompleted` | – | – | – | ✅ | ✅ |
-| `onAdSkipped` | – | – | – | ✅ | ✅ |
+| `onAdSkipped` | – | – | – | – | ✅ |
 | `onAdRewarded` | – | – | – | – | ✅ |
 
 > ⚠️ **`onAdCompleted`·`onAdSkipped`는 네트워크에 따라 발화하지 않을 수 있습니다.** 재생 완료·스킵을 별도 신호로 통지할지는 각 네트워크 SDK가 결정하며 SDK는 이를 합성하지 않습니다. **보상 지급 판정은 반드시 `onAdRewarded` 로만** 하세요.

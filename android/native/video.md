@@ -372,17 +372,16 @@ class InterstitialVideoActivity : AppCompatActivity() {
 
 > ⚠️ **재생 완료(`onAdCompleted`)에 의존하는 로직은 구성하지 마세요.** 재생 완료를 별도 이벤트로 통지하는 네트워크가 있는 반면, 적립·종료 신호만 전달하고 완료 콜백을 독립적으로 발화하지 않는 네트워크도 있습니다. 완료 여부로 화면 전환·보상 처리 등 비즈니스 로직을 분기하지 마시고 **종료 처리는 닫힘 콜백**(전면 `onAdDismissedFullScreenContent()`)을 단일 복귀 지점으로 삼으세요. 인라인(`AMMVideoView`)은 화면 안 View라 닫힘 콜백이 없으며, Skip 시 `onAdSkipped()`만 전달됩니다.
 
-> ℹ️ **스킵(`onAdSkipped`)이 필요하면 `setAdListener`를 쓰세요.** `FullScreenContentCallback`은 GAM 표준 서브셋이라 스킵 콜백이 없습니다. 표시·클릭·완료·닫힘은 `FullScreenContentCallback`으로도 받을 수 있으며(메서드명이 다릅니다 — `onAdShowedFullScreenContent`/`onAdClicked`/`onAdCompleted`/`onAdDismissedFullScreenContent`), `setAdListener(AdListener)`로 등록하면 여기에 더해 **`onAdSkipped`(스킵)까지** 받습니다.
+> ℹ️ **전면 동영상은 `onAdSkipped` 가 오지 않습니다.** Skip 가능 시점이 지나면 닫기(X) 버튼이 나오고, 누르면 닫힘 콜백만 옵니다. AdPod 중간의 SKIP 버튼은 다음 광고로 넘어갈 뿐 콜백을 보내지 않습니다. 종료 처리는 닫힘 콜백에서 하세요. 표시·클릭·완료·닫힘은 `FullScreenContentCallback`과 `setAdListener(AdListener)` 어느 쪽으로도 받을 수 있습니다(메서드명이 다릅니다 — `onAdShowedFullScreenContent`/`onAdClicked`/`onAdCompleted`/`onAdDismissedFullScreenContent`).
 > ```java
 > ad.setAdListener(new AdListener() {
 >     @Override public void onAdDisplayed() { /* 노출됨 */ }
 >     @Override public void onAdCompleted() { /* 재생 완료 */ }
->     @Override public void onAdSkipped()   { /* 사용자가 Skip 클릭 */ }
 >     @Override public void onAdClicked()   { /* 클릭 */ }
 >     @Override public void onAdClosed()    { /* 닫힘 */ }
 > });
 > ```
-> `setFullScreenContentCallback`과 `setAdListener`는 **동일 슬롯을 공유하므로 둘 중 하나만** 등록하세요(GAM 스타일 네이밍이 필요하면 FSCC, 스킵이 필요하면 AdListener).
+> `setFullScreenContentCallback`과 `setAdListener`는 **동일 슬롯을 공유하므로 둘 중 하나만** 등록하세요.
 
 ---
 
@@ -393,7 +392,7 @@ class InterstitialVideoActivity : AppCompatActivity() {
 | 항목 | 설명 | 앱에서 권장하는 대응 |
 |------|------|---------------------|
 | **음소거(mute)** | `setMute()`는 **요청**이며 네트워크가 자체 정책으로 무시하거나 사용자 조작을 우선할 수 있습니다. | 무음 재생을 전제로 한 UX(예: 자막 필수)를 만들지 마세요. |
-| **스킵(skip)** | 스킵 버튼 제공 여부와 노출 시점이 네트워크 정책을 따릅니다. 스킵 콜백이 오지 않을 수도 있습니다. | 스킵 여부로 앱 로직을 분기하지 말고 닫힘 콜백을 종료 신호로 사용하세요. |
+| **스킵(skip)** | 전면 동영상은 스킵 콜백이 오지 않습니다. 인라인은 VAST 에 skipoffset 이 있을 때만 Skip 버튼이 나옵니다. | 전면은 닫힘 콜백을 종료 신호로 사용하세요. |
 | **재생 완료 통지** | 완료를 별도 이벤트로 통지할지 여부가 다릅니다. **발화하지 않을 수 있습니다.** | 완주 판정을 `onAdCompleted()` 에만 의존하지 마세요. |
 | **화면 방향(orientation)** | 지원 방향과 회전 시 동작이 다릅니다. 회전 중 재생이 중단될 수 있습니다. | 재생 구간 방향 고정을 검토하세요. |
 | **인라인 동영상 크기** | 소재 비율에 따라 높이가 달라질 수 있습니다. | 컨테이너 높이를 고정하지 말고 비율 기반으로 잡으세요. |
