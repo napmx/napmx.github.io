@@ -2,6 +2,38 @@
 
 ---
 
+## v2.7.1 (2026-12-24)
+
+> 변경된 모듈만 개별 버전으로 배포됩니다(모듈별 버전 상이). 이 릴리스 시점의 BOM은 `admixer-bom:2026.12.02`입니다.
+>
+> | 아티팩트 | 버전 |
+> |---|---|
+> | `admixer-ssp` (코어) | **2.7.1** |
+> | `admixer-gma-nextgen` | **2.2.1** |
+> | `admixer-admanager` · `admixer-naveradmanager` | **2.2.3** |
+> | `admixer-pangle` · `admixer-teads` | **2.2.1** |
+> | `admixer-adfit` · `admixer-applovin` | **2.1.1** |
+> | `admixer-unity` | **2.1.2** |
+> | `admixer-interactive` | **1.0.0-beta04** |
+> | `admixer-bom` | **2026.12.02** |
+> | `admixer-compose`·`admixer-unity-nativeadlayout` | 변경 없음 |
+>
+> 코드 변경 없이 업데이트할 수 있습니다. BOM을 쓰면 자동으로 맞춰집니다.
+> Google 광고는 이제 `admixer-gma-nextgen`(GMA NextGen)을 기본 연동으로 안내합니다. 기존 `admixer-admanager`(classic) 연동은 계속 동작하며, 전환은 [GMA NextGen 전환 가이드](migration-gma-nextgen.md)를 참고하세요.
+
+### 변경
+
+- GMA NextGen: 서버 설정에 Google App ID가 없으면 앱 매니페스트의 `com.google.android.gms.ads.APPLICATION_ID` 값으로 초기화합니다. 둘 다 없으면 Google 광고 로드를 바로 실패시키고 다음 네트워크로 넘어갑니다.
+- GMA NextGen: 앱이 NextGen SDK를 직접 초기화해 둔 경우 다시 초기화하지 않고 광고를 로드합니다.
+- 전면 동영상·리워드 광고를 닫을 때 VAST `closeLinear` 트래커를 보냅니다.
+
+### 수정
+
+- GMA NextGen: `AMMBannerPreloader`로 사전 로드한 배너가 항상 실패하던 문제를 수정했습니다.
+- Kotlin 2.0 이하 컴파일러를 쓰는 앱에서 빌드가 실패하던 문제를 수정했습니다. SDK가 `kotlin-stdlib:2.2.10`을 전이 의존으로 포함하지 않습니다. SDK가 가져다주던 `kotlin-stdlib`에 기대던 앱은 앱에 `kotlin-stdlib`를 직접 선언해 주세요.
+
+---
+
 ## v2.7.0 (2026-12-16)
 
 > 변경된 모듈만 개별 버전으로 배포됩니다(모듈별 버전 상이). 이 릴리스 시점의 BOM은 `admixer-bom:2026.12.01`입니다.

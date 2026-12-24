@@ -72,9 +72,9 @@ implementation 'io.github.nasmedia-tech:admixer-admanager:1.0.21'
 // ...
 
 // After (권장 — BOM으로 버전 관리, 멤버는 버전 생략)
-implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.01')
+implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.02')
 implementation 'io.github.nasmedia-tech:admixer-ssp'
-implementation 'io.github.nasmedia-tech:admixer-admanager'
+implementation 'io.github.nasmedia-tech:admixer-admanager'   // classic 유지 시. GMA NextGen 전환은 migration-gma-nextgen.md 참고
 implementation 'io.github.nasmedia-tech:admixer-adfit'
 implementation 'io.github.nasmedia-tech:admixer-pangle'
 implementation 'io.github.nasmedia-tech:admixer-applovin'

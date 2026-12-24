@@ -97,7 +97,7 @@ public void onFailedToReceiveAd(int errorCode, @Nullable String errorMsg) {
 LogCat에 `[SKIP] <네트워크> configuration is invalid (Missing Keys).`가 보이면, 해당 네트워크의 **필수 키가 없어 워터폴에서 건너뛴** 것입니다. 아래를 확인하세요.
 
 1. `build.gradle`에 해당 네트워크 어댑터 모듈 의존성 추가 여부 확인 — 모듈이 없으면 LogCat에 `[SKIP] Adapter instantiation failed for: <네트워크>`가 남고 해당 네트워크는 건너뜁니다
-2. Google AdManager: `AndroidManifest.xml`의 `com.google.android.gms.ads.APPLICATION_ID` 설정 확인
+2. GMA NextGen: `adunit_code`(필수)와 `app_id`가 media-conf로 전달되는지 확인. NextGen SDK가 아직 초기화되지 않았다면 어댑터가 `app_id`로 초기화를 수행하므로 `app_id`도 필요합니다. 서버에 `app_id`가 없으면 `AndroidManifest.xml`의 `com.google.android.gms.ads.APPLICATION_ID` 값을 씁니다
 3. Pangle: `placement_id`(필수)와 `app_id`가 media-conf 또는 `setAdapterConfig`로 전달되는지 확인. Pangle SDK가 아직 초기화되지 않았다면 어댑터가 `app_id`로 초기화를 수행하므로 `app_id`도 필요합니다
 4. AppLovin: `zone_id`(필수)가 전달되는지 확인
 5. NaverAdManager: 운영 Ad Unit ID 발급 여부 확인 (`PUBLISHER_CD`는 SDK가 제공)

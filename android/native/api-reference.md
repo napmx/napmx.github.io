@@ -32,14 +32,14 @@ AdMixer.setTestDeviceIds(List<String> ids)
 
 | 어댑터 상수 | 대상 네트워크 |
 |-----------|-------------|
-| `AdMixer.ADAPTER_ADMANAGER` | Google AdManager |
+| `AdMixer.ADAPTER_GMA_NEXTGEN` | Google AdManager (GMA NextGen) — 기본 |
+| `AdMixer.ADAPTER_ADMANAGER` | Google AdManager classic — 기존 연동 유지용, NextGen과 함께 사용 불가 ([전환 가이드](migration-gma-nextgen.md)) |
 | `AdMixer.ADAPTER_ADFIT` | Kakao Adfit |
 | `AdMixer.ADAPTER_PANGLE` | Pangle (TikTok) |
 | `AdMixer.ADAPTER_APPLOVIN` | AppLovin |
 | `AdMixer.ADAPTER_UNITY` | Unity Ads |
 | `AdMixer.ADAPTER_NAVER_ADMANAGER` | Naver Ad Manager |
 | `AdMixer.ADAPTER_TEADS` | Teads |
-| `AdMixer.ADAPTER_GMA_NEXTGEN` | 🧪 GMA NextGen **(beta)** — AdManager와 택1 ([시작하기](getting-started.md)) |
 | `AdMixer.ADAPTER_ADMIXER` | AdMixer 자체 광고 |
 | `AdMixer.ADAPTER_ADMIXER_HOUSE` | AdMixer 하우스 광고 |
 

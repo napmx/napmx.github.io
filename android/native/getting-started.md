@@ -64,7 +64,7 @@ allprojects {
 ```gradle
 dependencies {
     // ✅ 필수 — BOM import (한 줄로 모든 admixer 멤버 버전 고정)
-    implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.01')
+    implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.02')
 
     // ✅ 필수 — Core SDK (버전 생략 = BOM이 관리)
     implementation 'io.github.nasmedia-tech:admixer-ssp'
@@ -73,7 +73,7 @@ dependencies {
     // implementation 'com.google.android.gms:play-services-ads-identifier:18.3.0'
 
     // 선택 — 사용하는 미디에이션 네트워크만 추가 (버전 생략)
-    implementation 'io.github.nasmedia-tech:admixer-admanager'       // Google AdManager
+    implementation 'io.github.nasmedia-tech:admixer-gma-nextgen'     // Google AdManager (GMA NextGen, minSdk 24)
     implementation 'io.github.nasmedia-tech:admixer-adfit'           // Kakao Adfit
     implementation 'io.github.nasmedia-tech:admixer-pangle'          // Pangle
     implementation 'io.github.nasmedia-tech:admixer-applovin'        // AppLovin
@@ -82,8 +82,8 @@ dependencies {
     implementation 'io.github.nasmedia-tech:admixer-teads'           // Teads
     implementation 'io.github.nasmedia-tech:admixer-unity-nativeadlayout'  // Unity 네이티브 레이아웃 헬퍼 (선택 — 직접 NativeAdViewBinder 레이아웃을 구성하면 불필요)
 
-    // 🧪 (beta) — Google Mobile Ads NextGen SDK. admixer-admanager와 택1 (아래 주의 참고)
-    // implementation 'io.github.nasmedia-tech:admixer-gma-nextgen'
+    // 기존 연동 유지용 — Google AdManager classic. admixer-gma-nextgen과 함께 사용할 수 없습니다 (아래 참고)
+    // implementation 'io.github.nasmedia-tech:admixer-admanager'
 }
 ```
 
@@ -94,23 +94,23 @@ BOM 없이 각 아티팩트 버전을 직접 명시합니다. (아래는 **현�
 ```gradle
 dependencies {
     // ✅ 필수 — Core SDK
-    implementation 'io.github.nasmedia-tech:admixer-ssp:2.7.0'
+    implementation 'io.github.nasmedia-tech:admixer-ssp:2.7.1'
     // Google Advertising ID — Core가 API 21 호환 18.0.0을 전이 의존성으로 포함
     // minSdk 23 이상인 앱에서 최신 수정판을 사용할 때만 추가
     // implementation 'com.google.android.gms:play-services-ads-identifier:18.3.0'
 
     // 선택 — 사용하는 미디에이션 네트워크만 추가하세요
-    implementation 'io.github.nasmedia-tech:admixer-admanager:2.2.2'       // Google AdManager (play-services-ads:25.2.0 포함)
-    implementation 'io.github.nasmedia-tech:admixer-adfit:2.1.0'           // Kakao Adfit (ads-base:3.21.17 포함)
-    implementation 'io.github.nasmedia-tech:admixer-pangle:2.2.0'          // Pangle (pag-sdk:8.0.0.5 포함)
-    implementation 'io.github.nasmedia-tech:admixer-applovin:2.1.0'        // AppLovin (applovin-sdk:13.6.3 포함)
-    implementation 'io.github.nasmedia-tech:admixer-unity:2.1.1'           // Unity Ads (unity-ads:4.18.1 포함)
-    implementation 'io.github.nasmedia-tech:admixer-naveradmanager:2.2.2'  // Naver Ad Manager (nam-bom:8.16.0 포함)
-    implementation 'io.github.nasmedia-tech:admixer-teads:2.2.0'           // Teads (teads-sdk:6.2.0 포함)
+    implementation 'io.github.nasmedia-tech:admixer-gma-nextgen:2.2.1'     // Google AdManager (GMA NextGen, minSdk 24, ads-mobile-sdk:1.2.1 포함)
+    implementation 'io.github.nasmedia-tech:admixer-adfit:2.1.1'           // Kakao Adfit (ads-base:3.21.17 포함)
+    implementation 'io.github.nasmedia-tech:admixer-pangle:2.2.1'          // Pangle (pag-sdk:8.0.0.5 포함)
+    implementation 'io.github.nasmedia-tech:admixer-applovin:2.1.1'        // AppLovin (applovin-sdk:13.6.3 포함)
+    implementation 'io.github.nasmedia-tech:admixer-unity:2.1.2'           // Unity Ads (unity-ads:4.18.1 포함)
+    implementation 'io.github.nasmedia-tech:admixer-naveradmanager:2.2.3'  // Naver Ad Manager (nam-bom:8.16.0 포함)
+    implementation 'io.github.nasmedia-tech:admixer-teads:2.2.1'           // Teads (teads-sdk:6.2.0 포함)
     implementation 'io.github.nasmedia-tech:admixer-unity-nativeadlayout:2.0.0'  // Unity 네이티브 레이아웃 헬퍼 (선택 — admixer-unity와 함께, 직접 NativeAdViewBinder 레이아웃 구성 시 불필요)
 
-    // 🧪 (beta) — Google Mobile Ads NextGen SDK (ads-mobile-sdk:1.2.1 포함). admixer-admanager와 택1
-    // implementation 'io.github.nasmedia-tech:admixer-gma-nextgen:2.2.0'
+    // 기존 연동 유지용 — Google AdManager classic (play-services-ads:25.2.0 포함). admixer-gma-nextgen과 함께 사용할 수 없습니다
+    // implementation 'io.github.nasmedia-tech:admixer-admanager:2.2.3'
 }
 ```
 
@@ -118,37 +118,47 @@ dependencies {
 
 #### Google 광고 ID 라이브러리 선택
 
-Core 2.7.0은 API 21 호환 `play-services-ads-identifier:18.0.0`을 포함합니다. **`18.2.0`을 직접 추가하지 마세요.** 구형 Android의 `java.time.Duration` 크래시는 Google `18.3.0`에서 수정되었지만, 이 버전의 최소 API는 23입니다([Google 릴리스 노트](https://developers.google.com/android/guides/releases#january_27_2026)).
+Core 2.7.1은 API 21 호환 `play-services-ads-identifier:18.0.0`을 포함합니다. **`18.2.0`을 직접 추가하지 마세요.** 구형 Android의 `java.time.Duration` 크래시는 Google `18.3.0`에서 수정되었지만, 이 버전의 최소 API는 23입니다([Google 릴리스 노트](https://developers.google.com/android/guides/releases#january_27_2026)).
 
 - API 21~22를 지원하는 Core 단독 앱: Core의 `18.0.0`을 사용합니다.
 - API 23 이상 앱: 최신 수정판 `18.3.0`을 추가할 수 있습니다. 최신 AdManager/Naver/GMA NextGen 어댑터는 이 버전을 전이 의존성으로 포함합니다.
 
 다른 SDK가 버전을 끌어올리는지 `./gradlew :app:dependencyInsight --dependency play-services-ads-identifier --configuration releaseRuntimeClasspath`로 확인하세요. `18.2.0`으로 해석되면 해당 의존성을 업데이트하고, 업데이트할 수 없는 API 21~22 앱은 `resolutionStrategy.force 'com.google.android.gms:play-services-ads-identifier:18.0.0'`으로 해당 아티팩트만 고정한 뒤 다시 확인합니다.
 
-### 🧪 GMA NextGen (beta) — 도입 전 필독
+### Google AdManager 연동 — GMA NextGen (기본)
 
-Google이 차세대로 발표한 **Mobile Ads NextGen SDK** 연동 어댑터입니다. **beta 단계**이며 기존 `admixer-admanager`(classic)를 대체하는 별도 모듈입니다.
+Google 광고는 **`admixer-gma-nextgen`**(Google Mobile Ads NextGen SDK)으로 연동합니다. 새로 연동하는 앱은 이 모듈을 사용하세요.
 
-> 🚨 **classic `play-services-ads`를 쓰는 어댑터와 같은 앱에 넣을 수 없습니다.**
-> NextGen SDK는 classic `com.google.android.gms:play-services-ads`의 **전역 exclude**를 요구합니다. 따라서:
->
-> | 어댑터 | NextGen과 공존 |
-> |---|---|
-> | `admixer-admanager` (classic) | ❌ **불가** — 택1 |
-> | `admixer-naveradmanager` · `admixer-adfit` · `admixer-pangle` · `admixer-applovin` · `admixer-unity` · `admixer-teads` | ✅ 가능 |
->
-> **NextGen 도입 시 classic AdManager는 포기해야 합니다.** 도입 전 [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)로 문의해 지면 구성을 검토받으시길 권장합니다.
+- **minSdk 24** 이상이 필요합니다.
+- 광고 단위는 nap mx 서버 설정으로 전달됩니다. Google App ID는 서버 설정(`app_id`)에 있으면 그 값을, 없으면 매니페스트의 `com.google.android.gms.ads.APPLICATION_ID` 값을 씁니다. 앱에서 `MobileAds.initialize()`를 호출할 필요가 없습니다.
+- 지면의 Google 네트워크 설정은 nap mx 운영팀이 등록합니다. 연동 전 [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)로 요청하세요.
 
-사용 시 `build.gradle`에 exclude를 추가하세요.
+> 🚨 **`admixer-gma-nextgen`과 `admixer-admanager`(classic)는 한 앱에 함께 사용할 수 없습니다.**
+> 두 모듈이 쓰는 Google SDK(`ads-mobile-sdk` / `play-services-ads`)가 서로 충돌합니다. NextGen을 쓰는 앱은 classic을 사용하지 않습니다.
+
+#### classic `play-services-ads`가 남아 있는지 확인
+
+`admixer-admanager`를 넣지 않았다면 nap mx SDK가 classic `play-services-ads`를 끌어오는 경로는 없습니다. 다만 앱이 직접 선언했거나 Google 미디에이션 어댑터(`com.google.ads.mediation:*`) 같은 다른 라이브러리가 끌어올 수 있으므로 한 번 확인하세요.
+
+```sh
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath | grep play-services-ads
+```
+
+- `play-services-ads-identifier`만 나오면 정상입니다(별개 모듈).
+- `play-services-ads` 또는 `play-services-ads-lite`가 나오면 앱 모듈 `build.gradle`에 아래 전역 exclude를 추가하세요.
 
 ```gradle
-configurations.all {
+configurations.configureEach {
     exclude group: 'com.google.android.gms', module: 'play-services-ads'
+    exclude group: 'com.google.android.gms', module: 'play-services-ads-lite'
 }
 ```
 
-- **minSdk 24** 이상 필요 (classic AdManager는 23)
-- 미디에이션은 Ad Manager 또는 no-mediation만 호환
+> ⚠️ exclude는 중복 클래스 충돌만 막습니다. 앱 코드가 classic API(`com.google.android.gms.ads.*`)를 직접 호출하고 있다면 컴파일 오류가 나므로, 해당 코드를 NextGen API로 옮기거나 제거해야 합니다.
+
+#### 기존 `admixer-admanager`(classic) 사용 앱
+
+이미 classic으로 연동한 앱은 [Google AdManager classic → GMA NextGen 전환 가이드](migration-gma-nextgen.md)를 따라 전환하세요. 전환은 **앱 수정과 nap mx 서버 지면 설정 변경이 함께** 이루어져야 하므로 먼저 운영팀과 일정을 협의해야 합니다.
 
 ### 1-3. 네트워크별 추가 Maven 저장소
 
@@ -187,17 +197,17 @@ dependencyResolutionManagement {
 
 | 네트워크 | Maven 라이브러리 | 최소 지원 | 번들(검증) | 최대 호환 | 비고 |
 |---|---|---|---|---|---|
-| AdMixer (Core) | `io.github.nasmedia-tech:admixer-ssp` | 2.5.0 | **2.7.0** | 2.7.0 | BOM 2026.12.01 기준. `admixer-admanager`·`admixer-naveradmanager` 2.2.2는 Core 2.7.0과 함께 사용 |
-| Google AdManager | `com.google.android.gms:play-services-ads` | 24.0.0 | **25.2.0** | 25.2.0 | ⚠️ **25.3.0+ 비호환**(상한 고정) |
+| AdMixer (Core) | `io.github.nasmedia-tech:admixer-ssp` | 2.5.0 | **2.7.1** | 2.7.1 | BOM 2026.12.02 기준 |
+| Google AdManager (GMA NextGen) | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | 1.2.1 | **1.2.1** | 1.2.1 | classic과 함께 사용 불가 |
+| Google AdManager classic | `com.google.android.gms:play-services-ads` | 24.0.0 | **25.2.0** | 25.2.0 | 기존 연동 유지용. ⚠️ **25.3.0+ 비호환**(상한 고정) |
 | Kakao Adfit | `com.kakao.adfit:ads-base` | 3.17.2 | **3.21.17** | 3.22.2 | 3.x 단일 라인 |
 | Pangle | `com.pangle.global:pag-sdk` | 8.0.0.4 | **8.0.0.5** | 8.1.0.3 | 8.x 라인 권장 |
 | AppLovin | `com.applovin:applovin-sdk` | 13.2.0 (권장 13.4.0+) | **13.6.3** | 13.6.3 | 12.x 이하 미지원 |
 | Unity Ads | `com.unity3d.ads:unity-ads` | 4.16.x (권장 4.18.0) | **4.18.1** | 4.18.1 | 4.x 라인 |
 | Naver Ad Manager | `com.naver.gfpsdk:nam-bom` | 8.14.0 | **8.16.0** | 8.17.0 | 8.x(BOM이 모듈 버전 고정) |
 | Teads | `tv.teads.sdk.android:sdk` | 6.0.4 (권장 6.2.0) | **6.2.0** | 6.2.0 | 6.x 통합 SDK(5.x는 레거시) |
-| 🧪 GMA NextGen **(beta)** | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | 1.2.1 | **1.2.1** | 1.2.1 | classic AdManager와 공존 불가 / NaverAd는 공존 가능 |
 
-> ⚠️ **Google AdManager (`play-services-ads`)는 25.2.0 상한을 반드시 지키세요.** 25.3.0+는 호환 이슈가 있어 다른 어댑터의 전이 의존이 상위 버전을 끌어오지 못하도록 강제 고정을 권장합니다.
+> ⚠️ **Google AdManager classic (`play-services-ads`)는 25.2.0 상한을 반드시 지키세요.** 25.3.0+는 호환 이슈가 있어 다른 어댑터의 전이 의존이 상위 버전을 끌어오지 못하도록 강제 고정을 권장합니다.
 > ```gradle
 > configurations.all {
 >     resolutionStrategy {
@@ -213,9 +223,9 @@ dependencyResolutionManagement {
 | 네트워크 | 최소 Android API |
 |---|---|
 | AdMixer (Core), Kakao Adfit, Pangle, Unity Ads, Teads | API 21 (Android 5.0) |
-| Google AdManager, Naver Ad Manager | API 23 (Android 6.0) |
+| Google AdManager classic(`admixer-admanager`), Naver Ad Manager | API 23 (Android 6.0) |
 | AppLovin | API 24 (Android 7.0) — `applovin-sdk:13.6.3` 기준 |
-| 🧪 GMA NextGen **(beta)** | API 24 (Android 7.0) — NextGen SDK 요구 |
+| Google AdManager (GMA NextGen) | API 24 (Android 7.0) — NextGen SDK 요구 |
 
 > **AdFit + Android 6(API 23)**: 광고 로드 중 `NoClassDefFoundError`가 발생하면
 > 앱 모듈에 코어 라이브러리 디슈가링을 적용하세요.
@@ -223,16 +233,16 @@ dependencyResolutionManagement {
 
 ### 1-5. Kotlin 툴체인 요구사항
 
-코어 `admixer-ssp:2.7.0`은 `kotlin-stdlib:2.2.10`을 전이 의존으로 포함합니다. Kotlin 컴파일러와 stdlib 버전은 별개이며 의존성 버전만으로 최소 컴파일러를 단정할 수 없습니다. 현재 Flutter 플러그인에서는 **AGP 8.10.1 / Java 17 / Kotlin 2.1.0 및 2.2.10** 조합으로 debug/release 빌드(R8 포함)를 검증했습니다. Kotlin 2.2.10을 권장하며 stdlib를 구버전으로 강제 낮추지 마세요. 구 Kotlin 컴파일러로 빌드 시 `Module was compiled with an incompatible version of Kotlin` 경고/오류가 발생할 수 있습니다.
+`admixer-ssp` 2.7.1부터 코어와 Kotlin 코드가 없는 어댑터는 `kotlin-stdlib`를 전이 의존으로 포함하지 않습니다(코어 2.3.0~2.7.0은 `kotlin-stdlib:2.2.10`을 포함해, Kotlin 2.0 이하 컴파일러를 쓰는 앱에서 빌드가 실패할 수 있었습니다). 앱에 적용되는 stdlib 버전은 앱의 Kotlin 플러그인과 각 네트워크 SDK가 요구하는 버전으로 정해집니다. SDK가 가져다주던 `kotlin-stdlib`에 기대던 앱(Kotlin 플러그인 없이 Java 코드에서 `kotlin.*`를 직접 쓰는 앱, `kotlin.stdlib.default.dependency=false`를 켠 앱)은 업데이트 뒤 앱에 `kotlin-stdlib`를 직접 선언하세요. Flutter 플러그인에서는 코어 2.7.0 기준 **AGP 8.10.1 / Java 17 / Kotlin 2.1.0 및 2.2.10** 조합으로 debug/release 빌드(R8 포함)를 검증했습니다.
 
 | 사용 구성 | Kotlin 확인 기준 | 근거 |
 |---|---|---|
-| **코어(`admixer-ssp:2.7.0`)만** | Kotlin 2.1.0·2.2.10 빌드 검증(Flutter 호스트) | stdlib 2.2.10 의존. Kotlin 1.8 호환은 이번 검증에 포함되지 않음 |
-| + Google AdManager | **Kotlin 2.1+** | GMA가 최소 Kotlin 2.1.0 요구 |
-| + Kakao Adfit | 코어 기준과 AdFit 요구사항 함께 확인 | AdFit의 stdlib 2.0.x + coroutines 요구가 코어 2.7.0의 의존성을 낮추지는 않음 |
+| **코어(`admixer-ssp:2.7.1`)만** | Kotlin 2.1.0·2.2.10 빌드 검증(Flutter 호스트, 코어 2.7.0 기준) | 2.7.1부터 `kotlin-stdlib` 전이 의존 없음. Kotlin 1.8 호환은 검증에 포함되지 않음 |
+| + Google AdManager (GMA NextGen) | **Kotlin 2.1+** | GMA 계열이 최소 Kotlin 2.1.0 요구 |
+| + Google AdManager classic | **Kotlin 2.1+** | GMA가 최소 Kotlin 2.1.0 요구 |
+| + Kakao Adfit | AdFit 요구사항 확인 | AdFit SDK가 stdlib 2.0.x + coroutines 요구 |
 | + Naver Ad Manager | **Kotlin 2.1+** | GFP SDK(Kotlin 기반) |
-| + 🧪 GMA NextGen **(beta)** | **Kotlin 2.1+** | GMA 계열과 동일 |
-| + Pangle / AppLovin / Unity / Teads | 코어 기준과 각 벤더 요구사항 함께 확인 | 어댑터 추가 여부와 별개로 코어의 stdlib 의존성 유지 |
+| + Pangle / AppLovin / Unity / Teads | 각 벤더 요구사항 확인 | 어댑터는 `kotlin-stdlib`를 직접 선언하지 않으며, 벤더 SDK가 요구하는 stdlib는 그대로 적용 |
 
 > ℹ️ 위 Flutter 빌드 검증을 네이티브 Java-only 앱이나 모든 AGP·Java 버전의 호환 보장으로 해석하지 마세요. 네이티브 호스트 및 선택 어댑터 조합은 해당 SDK 요구사항에 맞춰 별도 검증해야 합니다. Flutter 플러그인의 설정과 검증 범위는 [Flutter 설치 가이드](/flutter/getting-started?id=_4-android-설정)를 참고하세요.
 
@@ -270,6 +280,9 @@ Android 12(API 32) 이하에서 2G/3G/4G/5G를 정확히 구분해야 하는 매
         android:value="nap mx 운영팀으로부터 발급받은 Google App ID" />
 </application>
 ```
+
+- **GMA NextGen(`admixer-gma-nextgen`)**: 서버 설정에 App ID(`app_id`)가 있으면 그 값으로, 없으면 이 meta-data 값으로 광고 SDK를 초기화합니다. 둘 다 없으면 Google 광고 로드가 실패합니다. Google UMP SDK(동의 관리)도 매니페스트의 App ID를 요구하므로 위 meta-data를 그대로 설정하세요.
+- **classic(`admixer-admanager`)**: 이 meta-data가 없으면 앱 시작 시 크래시가 발생합니다.
 
 ### Naver Ad Manager 사용 시
 
@@ -408,18 +421,18 @@ AdMixer.setTestDeviceIds(Arrays.asList("AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"));
 
 ```gradle
 dependencies {
-    // 이미 Google AdManager SDK를 직접 사용 중인 경우
-    implementation("io.github.nasmedia-tech:admixer-admanager:2.2.2") {
-        exclude group: "com.google.android.gms", module: "play-services-ads"
+    // 이미 GMA NextGen SDK(ads-mobile-sdk)를 직접 사용 중인 경우
+    implementation("io.github.nasmedia-tech:admixer-gma-nextgen:2.2.1") {
+        exclude group: "com.google.android.libraries.ads.mobile.sdk", module: "ads-mobile-sdk"
     }
 
     // 이미 Kakao Adfit SDK를 직접 사용 중인 경우
-    implementation("io.github.nasmedia-tech:admixer-adfit:2.1.0") {
+    implementation("io.github.nasmedia-tech:admixer-adfit:2.1.1") {
         exclude group: "com.kakao.adfit", module: "ads-base"
     }
 
     // 이미 Pangle SDK를 직접 사용 중인 경우
-    implementation("io.github.nasmedia-tech:admixer-pangle:2.2.0") {
+    implementation("io.github.nasmedia-tech:admixer-pangle:2.2.1") {
         exclude group: "com.pangle.global", module: "pag-sdk"
     }
 }
@@ -452,6 +465,8 @@ Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소
 | Mintegral |
 
 > ⚠️ 광고 소스 어댑터 **의존성**은 앱 수준 `build.gradle`에, 어댑터가 요구하는 **Maven 저장소**(Pangle·Mintegral 등)는 `settings.gradle`의 `dependencyResolutionManagement`(또는 프로젝트 수준 `build.gradle`의 `repositories`)에 추가해야 합니다. 네트워크별 아티팩트·버전·저장소 주소는 위 [Google 공식 가이드](https://developers.google.com/ad-manager/mobile-ads-sdk/android/choose-networks?hl=ko)에서 확인하세요.
+
+> ⚠️ **GMA NextGen 사용 시**: Google 미디에이션 어댑터는 classic `play-services-ads`에 의존합니다. NextGen SDK가 어댑터에 필요한 클래스를 포함하므로, 광고 소스 어댑터를 추가했다면 [전역 exclude](#classic-play-services-ads가-남아-있는지-확인)를 반드시 함께 설정하세요. 자세한 내용은 [Google 공식 전환 가이드](https://developers.google.com/ad-manager/mobile-ads-sdk/android/next-gen/migration?hl=ko)를 참고하세요.
 
 ### Google SDK 입찰 어댑터 작동 여부 확인
 

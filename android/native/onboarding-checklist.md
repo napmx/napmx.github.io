@@ -21,13 +21,13 @@
 
 | 네트워크                  | 필수 키(서버 media-conf)       | 매니페스트 meta-data                                                                            | 비고                                                                                |
 | ------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Google AdManager**      | `adunit_code`                  | **`com.google.android.gms.ads.APPLICATION_ID`** (호스트 앱 필수)                                | 미설정 시 **런치 크래시**                                                           |
+| **Google AdManager (GMA NextGen)** | `adunit_code` (`app_id`는 선택) | `com.google.android.gms.ads.APPLICATION_ID` (서버에 `app_id`가 없으면 이 값으로 초기화 · UMP SDK 사용 시 필요 — 설정 권장) | classic과 함께 사용 불가 · minSdk 24 · [시작하기](getting-started.md) |
 | **Naver NAM**             | `adunit_id`                    | `com.naver.gfpsdk.PUBLISHER_CD` — **SDK(admixer-naveradmanager)가 제공·고정. 호스트 설정 금지** | 운영 Ad Unit ID 발급 필요                                                           |
 | **Pangle**                | `placement_id`(필수), `app_id` | 없음                                                                                            | 키는 media-conf 또는 `setAdapterConfig`                                             |
 | **AppLovin**              | `zone_id`(필수)                | 없음                                                                                            | SDK key는 `setAdapterConfig(ADAPTER_APPLOVIN, Map)`의 `sdkKey`로 전달  |
 | **Unity Ads**             | `game_id`, `placement_id`      | 없음                                                                                            |                                                                                     |
 | **Teads / AdFit**         | placement_id / data-ad-unit    | 없음                                                                                            | 각 광고 단위 식별자                                                                  |
-| 🧪 **GMA NextGen (beta)** | `adunit_code`                  | **`com.google.android.gms.ads.APPLICATION_ID`** (호스트 앱 필수)                                | **AdManager·Naver NAM과 공존 불가**(택1) · minSdk 24 · [시작하기](getting-started.md) |
+| **Google AdManager classic** | `adunit_code` | **`com.google.android.gms.ads.APPLICATION_ID`** (호스트 앱 필수) | 기존 연동 유지용 · 미설정 시 **런치 크래시** · [전환 가이드](migration-gma-nextgen.md) |
 
 ---
 

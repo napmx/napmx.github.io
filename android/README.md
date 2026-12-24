@@ -1,6 +1,5 @@
 # nap mx Android SDK 연동 가이드
 
-> **코어 SDK 버전**: 2.2.0 (BOM `2026.08.01`)  
 > **최소 지원 OS**: 코어 SDK 기준 Android 5.0 (API 21) 이상  
 > **문의**: [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)
 
@@ -24,8 +23,8 @@
 
 | 네트워크 | 비고 |
 |---------|------|
-| Google AdManager | |
-| Google Mobile Ads NextGen | 🧪 beta — AdManager · NaverAd와 택1 |
+| Google AdManager (GMA NextGen) | 기본 연동 |
+| Google AdManager classic | 기존 연동 유지용 — GMA NextGen과 함께 사용 불가 |
 | Naver Ad Manager | |
 | Kakao Adfit | |
 | Pangle (TikTok) | |

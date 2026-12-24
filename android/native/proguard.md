@@ -9,7 +9,7 @@ Core SDK(`admixer-ssp`)와 각 어댑터 모듈은 AAR에 `consumer-rules.pro`�
 | 모듈 | 자동 적용 | 비고 |
 |---------|----------|------|
 | Core SDK (`admixer-ssp`) | ✅ | 공개 API(`AMM*` 등) · 미디에이션 SPI 전반 |
-| Google AdManager | ✅ | - |
+| Google AdManager (GMA NextGen) | ✅ | - |
 | Kakao AdFit | ✅ | - |
 | Pangle | ✅ | - |
 | AppLovin | ✅ | - |
@@ -17,7 +17,7 @@ Core SDK(`admixer-ssp`)와 각 어댑터 모듈은 AAR에 `consumer-rules.pro`�
 | Naver Ad Manager | ✅ | - |
 | Teads | ✅ | - |
 | Interactive Labs (`admixer-interactive`) | ✅ | enum 이름·source `@Keep` 기반 최소 규칙 |
-| 🧪 GMA NextGen **(beta)** | ✅ | Google AdManager·Naver Ad Manager와 공존 불가 |
+| Google AdManager classic | ✅ | GMA NextGen과 함께 사용 불가 |
 
 빌드 경고나 난독화로 인한 런타임 오류(예: `ClassNotFoundException`, 리플렉션 실패)가 발생하면, 우선 사용 중인 SDK 버전이 최신인지 확인하고 해당 네트워크의 공식 ProGuard 가이드를 참고하세요.
 

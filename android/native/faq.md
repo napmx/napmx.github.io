@@ -42,7 +42,7 @@ public void onCreate() {
 
 **Q. 지원하는 최소 OS 버전은?**
 
-Android 5.0(API 21, Lollipop) 이상입니다. 단, 일부 네트워크 SDK(GMS 의존 등)는 더 높은 minSdk를 요구할 수 있어 빌드 시 `manifest merger`가 호스트 앱 minSdk를 올리도록 요구할 수 있습니다.
+코어는 Android 5.0(API 21, Lollipop) 이상입니다. 단, 추가한 어댑터에 따라 더 높은 minSdk가 필요합니다 — Google AdManager 기본 연동인 `admixer-gma-nextgen`과 AppLovin은 API 24, `admixer-admanager`(classic)와 Naver Ad Manager는 API 23입니다. 앱의 실효 `minSdk`는 추가한 아티팩트 중 가장 높은 값이며, 빌드 시 `manifest merger`가 호스트 앱 minSdk를 올리도록 요구할 수 있습니다.
 
 ---
 
@@ -117,10 +117,12 @@ Google AdManager·AppLovin·Unity·NaverAdManager는 `google()` / `mavenCentral(
 해당 어댑터 의존성에서 중복 모듈을 `exclude` 하세요.
 
 ```gradle
-implementation("io.github.nasmedia-tech:admixer-admanager:2.2.2") {
-    exclude group: "com.google.android.gms", module: "play-services-ads"
+implementation("io.github.nasmedia-tech:admixer-adfit:2.1.1") {
+    exclude group: "com.kakao.adfit", module: "ads-base"
 }
 ```
+GMA NextGen(`admixer-gma-nextgen`)을 쓰는 앱에서 classic `play-services-ads`가 다른 경로로 들어와 충돌하는 경우에는 [전역 exclude](getting-started.md#classic-play-services-ads가-남아-있는지-확인)를 사용하세요.
+
 exclude 후 Gradle 의존성 트리에서 동일 네트워크 SDK가 1개만 남는지, nap mx 광고와 기존 광고가 모두 정상 동작하는지 확인하세요. 자세한 내용은 [네트워크 SDK 중복 예외 처리](getting-started.md#네트워크-sdk-중복-예외-처리)를 참고하세요.
 
 ---
@@ -154,7 +156,7 @@ exclude 후 Gradle 의존성 트리에서 동일 네트워크 SDK가 1개만 남
 
 1. `build.gradle`에 해당 어댑터 모듈(`admixer-xxx`) 의존성이 있는지 확인 — 모듈이 없으면 SDK가 해당 네트워크를 **조용히 건너뛰고** 워터폴을 계속 진행합니다. 별도 에러 코드가 오지 않고, 모든 네트워크가 실패하면 `AX_ERR_NO_ADS`로 통지됩니다. LogCat에 `[SKIP] Adapter instantiation failed for: <네트워크>`가 있으면 모듈 누락입니다
 2. 워터폴 로그에 `[SKIP] ... (Missing Keys)`가 있으면 서버에 네트워크 필수 키(예: Pangle `placement_id`, AppLovin `zone_id`)가 없는 경우입니다 → 운영팀에 키 프로비저닝 요청 또는 `setAdapterConfig`로 주입([Q&A](qna.md) 참고)
-3. Google AdManager: 매니페스트 `APPLICATION_ID` 확인
+3. GMA NextGen: 서버 지면에 등록된 Google 네트워크가 `GMANextGen`인지 운영팀에 확인. 지면이 classic(`GoogleAdManager`)으로 등록되어 있으면 `[SKIP] Adapter instantiation failed for: GoogleAdManager` 로그가 남습니다. `app_id`가 서버에서 전달되는지도 확인(서버에 없으면 매니페스트 `APPLICATION_ID` 값을 씁니다)
 4. NaverAdManager: 운영 Ad Unit ID 발급 여부 확인(`PUBLISHER_CD`는 SDK 제공)
 5. AdFit: **Activity Context**로 뷰를 생성했는지 확인
 
@@ -283,7 +285,7 @@ AdFit은 **Activity Context**가 필요합니다. `AMMBannerView`/`AMMNativeAdVi
 
 **Q. Google AdManager를 추가했더니 앱이 시작하자마자 크래시 납니다.**
 
-`AndroidManifest.xml`에 `com.google.android.gms.ads.APPLICATION_ID` meta-data가 없으면 GMA SDK가 초기화 중 크래시합니다. 발급받은 App ID를 추가하세요.
+classic(`admixer-admanager`)은 `AndroidManifest.xml`에 `com.google.android.gms.ads.APPLICATION_ID` meta-data가 없으면 GMA SDK가 초기화 중 크래시합니다. 발급받은 App ID를 추가하세요.
 
 ```xml
 <meta-data
@@ -291,6 +293,12 @@ AdFit은 **Activity Context**가 필요합니다. `AMMBannerView`/`AMMNativeAdVi
     android:value="발급받은 Google App ID" />
 ```
 App ID 발급은 [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)로 문의하세요.
+
+---
+
+**Q. `admixer-admanager`(classic)를 쓰고 있습니다. GMA NextGen으로 어떻게 바꾸나요?**
+
+[Google AdManager classic → GMA NextGen 전환 가이드](migration-gma-nextgen.md)를 따르세요. 두 모듈은 한 앱에 함께 사용할 수 없고, 서버 지면 설정도 함께 바뀌어야 하므로 먼저 운영팀과 일정을 협의해야 합니다.
 
 ---
 
