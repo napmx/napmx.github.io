@@ -125,7 +125,7 @@ Core 2.7.1은 API 21 호환 `play-services-ads-identifier:18.0.0`을 포함합�
 
 다른 SDK가 버전을 끌어올리는지 `./gradlew :app:dependencyInsight --dependency play-services-ads-identifier --configuration releaseRuntimeClasspath`로 확인하세요. `18.2.0`으로 해석되면 해당 의존성을 업데이트하고, 업데이트할 수 없는 API 21~22 앱은 `resolutionStrategy.force 'com.google.android.gms:play-services-ads-identifier:18.0.0'`으로 해당 아티팩트만 고정한 뒤 다시 확인합니다.
 
-### Google AdManager 연동 — GMA NextGen (기본)
+### GMA NextGen 연동
 
 Google 광고는 **`admixer-gma-nextgen`**(Google Mobile Ads NextGen SDK)으로 연동합니다.
 
