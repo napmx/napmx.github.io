@@ -32,7 +32,7 @@ AdMixer.setTestDeviceIds(List<String> ids)
 
 | 어댑터 상수 | 대상 네트워크 |
 |-----------|-------------|
-| `AdMixer.ADAPTER_GMA_NEXTGEN` | Google AdManager (GMA NextGen) — 기본 |
+| `AdMixer.ADAPTER_GMA_NEXTGEN` | Google (GMA NextGen) — 기본 |
 | `AdMixer.ADAPTER_ADMANAGER` | Google AdManager classic — 기존 연동 유지용, NextGen과 함께 사용 불가 ([전환 가이드](migration-gma-nextgen.md)) |
 | `AdMixer.ADAPTER_ADFIT` | Kakao Adfit |
 | `AdMixer.ADAPTER_PANGLE` | Pangle (TikTok) |

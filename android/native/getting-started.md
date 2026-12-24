@@ -190,7 +190,7 @@ dependencyResolutionManagement {
 | 네트워크 | Maven 라이브러리 | 최소 지원 | 번들(검증) | 최대 호환 | 비고 |
 |---|---|---|---|---|---|
 | AdMixer (Core) | `io.github.nasmedia-tech:admixer-ssp` | 2.5.0 | **2.7.1** | 2.7.1 | BOM 2026.12.02 기준 |
-| Google AdManager (GMA NextGen) | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | 1.2.1 | **1.2.1** | 1.2.1 | classic과 함께 사용 불가 |
+| Google (GMA NextGen) | `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk` | 1.2.1 | **1.2.1** | 1.2.1 | classic과 함께 사용 불가 |
 | Google AdManager classic | `com.google.android.gms:play-services-ads` | 24.0.0 | **25.2.0** | 25.2.0 | 기존 연동 유지용. ⚠️ **25.3.0+ 비호환**(상한 고정) |
 | Kakao Adfit | `com.kakao.adfit:ads-base` | 3.17.2 | **3.21.17** | 3.22.2 | 3.x 단일 라인 |
 | Pangle | `com.pangle.global:pag-sdk` | 8.0.0.4 | **8.0.0.5** | 8.1.0.3 | 8.x 라인 권장 |
@@ -217,7 +217,7 @@ dependencyResolutionManagement {
 | AdMixer (Core), Kakao Adfit, Pangle, Unity Ads, Teads | API 21 (Android 5.0) |
 | Google AdManager classic(`admixer-admanager`), Naver Ad Manager | API 23 (Android 6.0) |
 | AppLovin | API 24 (Android 7.0) — `applovin-sdk:13.6.3` 기준 |
-| Google AdManager (GMA NextGen) | API 24 (Android 7.0) — NextGen SDK 요구 |
+| Google (GMA NextGen) | API 24 (Android 7.0) — NextGen SDK 요구 |
 
 > **AdFit + Android 6(API 23)**: 광고 로드 중 `NoClassDefFoundError`가 발생하면
 > 앱 모듈에 코어 라이브러리 디슈가링을 적용하세요.
@@ -230,7 +230,7 @@ dependencyResolutionManagement {
 | 사용 구성 | Kotlin 확인 기준 | 근거 |
 |---|---|---|
 | **코어(`admixer-ssp:2.7.1`)만** | Kotlin 2.1.0·2.2.10 빌드 검증(Flutter 호스트, 코어 2.7.0 기준) | 2.7.1부터 `kotlin-stdlib` 전이 의존 없음. Kotlin 1.8 호환은 검증에 포함되지 않음 |
-| + Google AdManager (GMA NextGen) | **Kotlin 2.1+** | GMA 계열이 최소 Kotlin 2.1.0 요구 |
+| + Google (GMA NextGen) | **Kotlin 2.1+** | GMA 계열이 최소 Kotlin 2.1.0 요구 |
 | + Google AdManager classic | **Kotlin 2.1+** | GMA가 최소 Kotlin 2.1.0 요구 |
 | + Kakao Adfit | AdFit 요구사항 확인 | AdFit SDK가 stdlib 2.0.x + coroutines 요구 |
 | + Naver Ad Manager | **Kotlin 2.1+** | GFP SDK(Kotlin 기반) |

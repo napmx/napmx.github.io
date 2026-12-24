@@ -9,7 +9,7 @@ Core SDK(`admixer-ssp`)와 각 어댑터 모듈은 AAR에 `consumer-rules.pro`�
 | 모듈 | 자동 적용 | 비고 |
 |---------|----------|------|
 | Core SDK (`admixer-ssp`) | ✅ | 공개 API(`AMM*` 등) · 미디에이션 SPI 전반 |
-| Google AdManager (GMA NextGen) | ✅ | - |
+| Google (GMA NextGen) | ✅ | - |
 | Kakao AdFit | ✅ | - |
 | Pangle | ✅ | - |
 | AppLovin | ✅ | - |

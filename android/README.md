@@ -23,7 +23,7 @@
 
 | 네트워크 | 비고 |
 |---------|------|
-| Google AdManager (GMA NextGen) | 기본 연동 |
+| Google (GMA NextGen) | 기본 연동 |
 | Google AdManager classic | 기존 연동 유지용 — GMA NextGen과 함께 사용 불가 |
 | Naver Ad Manager | |
 | Kakao Adfit | |
