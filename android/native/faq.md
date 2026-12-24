@@ -121,7 +121,7 @@ implementation("io.github.nasmedia-tech:admixer-adfit:2.1.1") {
     exclude group: "com.kakao.adfit", module: "ads-base"
 }
 ```
-GMA NextGen(`admixer-gma-nextgen`)을 쓰는 앱에서 classic `play-services-ads`가 다른 경로로 들어와 충돌하는 경우에는 [전역 exclude](getting-started.md#classic-play-services-ads가-남아-있는지-확인)를 사용하세요.
+GMA NextGen(`admixer-gma-nextgen`)을 쓰는 앱에서 classic `play-services-ads`가 다른 경로로 들어와 충돌하는 경우에는 [전역 exclude](getting-started.md#google-미디에이션-어댑터를-함께-쓰는-경우)를 사용하세요.
 
 exclude 후 Gradle 의존성 트리에서 동일 네트워크 SDK가 1개만 남는지, nap mx 광고와 기존 광고가 모두 정상 동작하는지 확인하세요. 자세한 내용은 [네트워크 SDK 중복 예외 처리](getting-started.md#네트워크-sdk-중복-예외-처리)를 참고하세요.
 

@@ -97,6 +97,8 @@ configurations.configureEach {
 
 classic SDK가 남는 대표적인 경우는 **Google 미디에이션 어댑터**(`com.google.ads.mediation:*`)입니다. 이 어댑터들은 classic SDK에 의존하지만 NextGen SDK가 필요한 클래스를 포함하므로, exclude를 추가하면 함께 사용할 수 있습니다.
 
+> ⚠️ exclude는 중복 클래스 충돌만 막습니다. 앱 코드가 classic API(`com.google.android.gms.ads.*`)를 직접 호출하고 있다면 컴파일 오류가 나므로, [Step 4](#step-4-앱에-남은-classic-코드-정리)에 따라 해당 코드를 NextGen API로 옮기거나 제거해야 합니다.
+
 ---
 
 ## Step 4. 앱에 남은 classic 코드 정리

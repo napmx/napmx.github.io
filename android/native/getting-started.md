@@ -82,7 +82,7 @@ dependencies {
     implementation 'io.github.nasmedia-tech:admixer-teads'           // Teads
     implementation 'io.github.nasmedia-tech:admixer-unity-nativeadlayout'  // Unity 네이티브 레이아웃 헬퍼 (선택 — 직접 NativeAdViewBinder 레이아웃을 구성하면 불필요)
 
-    // 기존 연동 유지용 — Google AdManager classic. admixer-gma-nextgen과 함께 사용할 수 없습니다 (아래 참고)
+    // 기존 연동 유지용 — Google AdManager classic. admixer-gma-nextgen과 함께 사용할 수 없습니다
     // implementation 'io.github.nasmedia-tech:admixer-admanager'
 }
 ```
@@ -127,25 +127,15 @@ Core 2.7.1은 API 21 호환 `play-services-ads-identifier:18.0.0`을 포함합�
 
 ### Google AdManager 연동 — GMA NextGen (기본)
 
-Google 광고는 **`admixer-gma-nextgen`**(Google Mobile Ads NextGen SDK)으로 연동합니다. 새로 연동하는 앱은 이 모듈을 사용하세요.
+Google 광고는 **`admixer-gma-nextgen`**(Google Mobile Ads NextGen SDK)으로 연동합니다.
 
 - **minSdk 24** 이상이 필요합니다.
 - 광고 단위는 nap mx 서버 설정으로 전달됩니다. Google App ID는 서버 설정(`app_id`)에 있으면 그 값을, 없으면 매니페스트의 `com.google.android.gms.ads.APPLICATION_ID` 값을 씁니다. 앱에서 `MobileAds.initialize()`를 호출할 필요가 없습니다.
 - 지면의 Google 네트워크 설정은 nap mx 운영팀이 등록합니다. 연동 전 [nap_mx@nasmedia.co.kr](mailto:nap_mx@nasmedia.co.kr)로 요청하세요.
 
-> 🚨 **`admixer-gma-nextgen`과 `admixer-admanager`(classic)는 한 앱에 함께 사용할 수 없습니다.**
-> 두 모듈이 쓰는 Google SDK(`ads-mobile-sdk` / `play-services-ads`)가 서로 충돌합니다. NextGen을 쓰는 앱은 classic을 사용하지 않습니다.
+#### Google 미디에이션 어댑터를 함께 쓰는 경우
 
-#### classic `play-services-ads`가 남아 있는지 확인
-
-`admixer-admanager`를 넣지 않았다면 nap mx SDK가 classic `play-services-ads`를 끌어오는 경로는 없습니다. 다만 앱이 직접 선언했거나 Google 미디에이션 어댑터(`com.google.ads.mediation:*`) 같은 다른 라이브러리가 끌어올 수 있으므로 한 번 확인하세요.
-
-```sh
-./gradlew :app:dependencies --configuration releaseRuntimeClasspath | grep play-services-ads
-```
-
-- `play-services-ads-identifier`만 나오면 정상입니다(별개 모듈).
-- `play-services-ads` 또는 `play-services-ads-lite`가 나오면 앱 모듈 `build.gradle`에 아래 전역 exclude를 추가하세요.
+Google 미디에이션 어댑터(`com.google.ads.mediation:*`)는 classic `play-services-ads`에 의존하는데, 이 라이브러리는 NextGen SDK와 함께 넣을 수 없습니다. NextGen SDK가 어댑터에 필요한 클래스를 포함하므로, 어댑터를 추가했다면 앱 모듈 `build.gradle`에 아래 전역 exclude를 설정하세요.
 
 ```gradle
 configurations.configureEach {
@@ -154,11 +144,13 @@ configurations.configureEach {
 }
 ```
 
-> ⚠️ exclude는 중복 클래스 충돌만 막습니다. 앱 코드가 classic API(`com.google.android.gms.ads.*`)를 직접 호출하고 있다면 컴파일 오류가 나므로, 해당 코드를 NextGen API로 옮기거나 제거해야 합니다.
+설정 뒤 아래 명령으로 `play-services-ads`·`play-services-ads-lite`가 남아 있지 않은지 확인하세요. `play-services-ads-identifier`는 별개 모듈이라 남아 있어도 됩니다.
 
-#### 기존 `admixer-admanager`(classic) 사용 앱
+```sh
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath | grep play-services-ads
+```
 
-이미 classic으로 연동한 앱은 [Google AdManager classic → GMA NextGen 전환 가이드](migration-gma-nextgen.md)를 따라 전환하세요. 전환은 **앱 수정과 nap mx 서버 지면 설정 변경이 함께** 이루어져야 하므로 먼저 운영팀과 일정을 협의해야 합니다.
+> ℹ️ 기존 `admixer-admanager`(classic) 연동을 GMA NextGen으로 바꾸는 방법과 주의할 점은 [Google AdManager classic → GMA NextGen 전환 가이드](migration-gma-nextgen.md)에 있습니다.
 
 ### 1-3. 네트워크별 추가 Maven 저장소
 
@@ -466,7 +458,7 @@ Google AdManager를 미디에이션으로 사용하는 경우, 아래 광고 소
 
 > ⚠️ 광고 소스 어댑터 **의존성**은 앱 수준 `build.gradle`에, 어댑터가 요구하는 **Maven 저장소**(Pangle·Mintegral 등)는 `settings.gradle`의 `dependencyResolutionManagement`(또는 프로젝트 수준 `build.gradle`의 `repositories`)에 추가해야 합니다. 네트워크별 아티팩트·버전·저장소 주소는 위 [Google 공식 가이드](https://developers.google.com/ad-manager/mobile-ads-sdk/android/choose-networks?hl=ko)에서 확인하세요.
 
-> ⚠️ **GMA NextGen 사용 시**: Google 미디에이션 어댑터는 classic `play-services-ads`에 의존합니다. NextGen SDK가 어댑터에 필요한 클래스를 포함하므로, 광고 소스 어댑터를 추가했다면 [전역 exclude](#classic-play-services-ads가-남아-있는지-확인)를 반드시 함께 설정하세요. 자세한 내용은 [Google 공식 전환 가이드](https://developers.google.com/ad-manager/mobile-ads-sdk/android/next-gen/migration?hl=ko)를 참고하세요.
+> ⚠️ **GMA NextGen 사용 시**: Google 미디에이션 어댑터는 classic `play-services-ads`에 의존합니다. NextGen SDK가 어댑터에 필요한 클래스를 포함하므로, 광고 소스 어댑터를 추가했다면 [전역 exclude](#google-미디에이션-어댑터를-함께-쓰는-경우)를 반드시 함께 설정하세요. 자세한 내용은 [Google 공식 전환 가이드](https://developers.google.com/ad-manager/mobile-ads-sdk/android/next-gen/migration?hl=ko)를 참고하세요.
 
 ### Google SDK 입찰 어댑터 작동 여부 확인
 
