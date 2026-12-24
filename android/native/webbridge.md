@@ -70,7 +70,8 @@ public class WebBridgeActivity extends Activity {
         webView = findViewById(R.id.web_view);
         webView.getSettings().setJavaScriptEnabled(true);
 
-        // 브릿지 생성 후 attach — 페이지 로드 전후 어느 시점이든 무관합니다.
+        // 브릿지 생성 후 attach — 반드시 페이지 로드(loadUrl) 전에 호출합니다.
+        // 로드 후에 연결하면 페이지를 다시 로드하기 전까지 window.NapMxBridge가 없습니다.
         bridge = new AMMWebBridge(webView, this);
         if (!bridge.attach()) {
             // 같은 WebView에 다른 브릿지가 이미 연결된 경우 false
@@ -230,6 +231,7 @@ window.NapMxBridgeCallback = {
     onRewardVideoLoaded:    function(data) { /* 로드 성공 → showRewardVideo() 호출 가능 */ },
     onRewardVideoFailed:    function(data) { /* 로드 실패 또는 표시 실패 */ },
     onRewardVideoShowed:    function(data) { /* 표시됨 */ },
+    onRewardVideoClicked:   function(data) { /* 클릭 */ },
     onRewardVideoCompleted: function(data) { /* 재생 완료 (네트워크에 따라 발생하지 않을 수 있음) */ },
     onRewardEarned:         function(data) { /* ✅ 리워드 지급 시점 — 지급 판정은 이 콜백으로만 합니다 */ },
     onRewardVideoDismissed: function(data) { /* 닫힘 */ },
@@ -298,7 +300,7 @@ window.NapMxBridgeCallback = {
     "errorCode": -20,
     "errorMsg": "no fill",
     "timestamp": 1718089200000,
-    "nativeErrorCode": -2147483640,
+    "nativeErrorCode": -20,
     "nativeErrorMsg": "No ad filled after repeated reloads."
 }
 ```
