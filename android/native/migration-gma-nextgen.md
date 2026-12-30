@@ -49,7 +49,7 @@ nap mx SDK의 광고 요청 코드(`AMMBanner`, `AMMInterstitial`, `AMMRewardedV
 
 ```gradle
 dependencies {
-    implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.02')
+    implementation platform('io.github.nasmedia-tech:admixer-bom:2026.12.03')
     implementation 'io.github.nasmedia-tech:admixer-ssp'
 
     // Before
@@ -60,7 +60,7 @@ dependencies {
 }
 ```
 
-BOM을 쓰지 않는다면 `admixer-gma-nextgen:2.2.1`처럼 버전을 직접 지정합니다. 최신 버전은 [Maven Central](https://central.sonatype.com/namespace/io.github.nasmedia-tech)에서 확인하세요.
+BOM을 쓰지 않는다면 `admixer-gma-nextgen:2.2.2`처럼 버전을 직접 지정합니다. 최신 버전은 [Maven Central](https://central.sonatype.com/namespace/io.github.nasmedia-tech)에서 확인하세요.
 
 `minSdkVersion`이 23 이하였다면 24로 올립니다.
 

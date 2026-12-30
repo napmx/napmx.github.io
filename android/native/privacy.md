@@ -1,8 +1,8 @@
 # 개인정보 / 테스트 설정
 
-이 페이지에서는 **아동 대상(child-directed) 설정**과 **테스트 모드/테스트 디바이스** 설정을 안내합니다.
+이 페이지에서는 **아동 대상(child-directed) 설정**, **동의 연령 미만 사용자 설정**, **테스트 모드/테스트 디바이스** 설정을 안내합니다.
 
-> ℹ️ 두 설정 모두 `AdMixer`에 **전역으로 1회** 설정하면 워터폴에서 각 광고가 로드될 때 SDK가 각 네트워크로 전파합니다.
+> ℹ️ 이 설정들은 모두 `AdMixer`에 **전역으로 1회** 설정하면 워터폴에서 각 광고가 로드될 때 SDK가 각 네트워크로 전파합니다.
 
 ---
 
@@ -70,6 +70,33 @@ SDK에 설정한 값은 각 네트워크 SDK가 제공하는 API로 전달됩니
 > ⚠️ 위 매핑은 **각 네트워크 SDK 버전에 따라 변경될 수 있습니다.** 규제 준수가 필요한 서비스라면 각 네트워크 공식 문서에서 최신 요구사항을 확인하고 아래 안내대로 문의해 주세요.
 
 > ℹ️ **IAB TCF 규격 CMP를 연동한 경우** — Google·Pangle·Teads·Naver 등 일부 네트워크 SDK는 CMP가 저장한 동의 문자열을 직접 읽어갑니다. 이 경로는 nap mx 설정과 무관하게 동작합니다.
+
+---
+
+## 동의 연령 미만 사용자 설정 (Under Age of Consent)
+
+> `admixer-ssp` **2.8.0**부터 지원합니다.
+
+사용자가 GDPR 등에서 정한 **동의 가능 연령에 못 미치는지**를 알릴 때 씁니다. 아동 대상 **서비스** 여부를 알리는 위
+설정과는 다른 신호이며, 서로 영향을 주지 않습니다. 유럽 등 해당 규제의 적용을 받는 사용자가 있는 앱에서만 필요합니다.
+
+#### Java
+```java
+AdMixer.setTagForUnderAgeOfConsent(AdMixer.AX_TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE);  // 동의 연령 미만
+AdMixer.setTagForUnderAgeOfConsent(AdMixer.AX_TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE); // 해당 없음
+```
+
+#### Kotlin
+```kotlin
+AdMixer.setTagForUnderAgeOfConsent(AdMixer.AX_TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE)
+```
+
+- 기본값은 **미설정**이며, 미설정이면 어떤 네트워크에도 이 값을 전달하지 않습니다. `TRUE`/`FALSE` 이외의 값은 미설정으로 처리됩니다.
+- 위 표의 네트워크 중 이 값을 전달하는 것은 **Naver Ad Manager**(`underAgeOfConsent`)뿐입니다. 표의 다른 네트워크에는 전달하지 않습니다.
+  Google AdManager · GMA NextGen은 Google SDK에 앱이 직접 넣은 값을 그대로 보존합니다.
+- 연령 확인은 매체 책임이며, SDK는 확인된 값의 전달만 담당합니다. 네트워크 SDK에 이미 전달된 값은 미설정으로 되돌려도
+  지워지지 않을 수 있으므로, 해당하지 않는 사용자임이 확실하면 `FALSE`를 명시하세요.
+- 코어와 어댑터를 함께 올려야 적용됩니다(`admixer-naveradmanager` 2.2.4 이상). BOM `2026.12.03` 이상을 쓰면 자동으로 맞춰집니다.
 
 ---
 

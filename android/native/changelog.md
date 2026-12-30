@@ -2,6 +2,38 @@
 
 ---
 
+## v2.8.0 (2026-12-30)
+
+> 변경된 모듈만 개별 버전으로 배포됩니다(모듈별 버전 상이). 이 릴리스 시점의 BOM은 `admixer-bom:2026.12.03`입니다.
+>
+> | 아티팩트 | 버전 |
+> |---|---|
+> | `admixer-ssp` (코어) | **2.8.0** |
+> | `admixer-admanager` · `admixer-naveradmanager` | **2.2.4** |
+> | `admixer-gma-nextgen` · `admixer-pangle` | **2.2.2** |
+> | `admixer-interactive` | **1.0.0-beta05** |
+> | `admixer-bom` | **2026.12.03** |
+> | 그 밖의 어댑터·`admixer-compose`·`admixer-unity-nativeadlayout` | 변경 없음 |
+>
+> 코드 변경 없이 업데이트할 수 있습니다. 아래 노출 기준 변경은 **코어와 어댑터를 함께 올려야** 적용됩니다. BOM을 쓰면 자동으로 맞춰집니다.
+
+### 추가
+
+- 동의 연령 미만 사용자 값을 넣을 수 있습니다(`AdMixer.setTagForUnderAgeOfConsent`). Naver Ad Manager로 전달됩니다. 값을 넣지 않으면 동작은 이전과 같습니다. [개인정보 / 테스트 설정](privacy.md) 참고.
+
+### 변경
+
+- 배너·네이티브 광고의 노출 기준을 바꿨습니다. Google·Pangle·Naver 광고는 해당 광고 SDK가 노출을 알려 줄 때만 노출로 집계하고 `onAdDisplayed()`를 보냅니다(이전에는 광고가 50% 이상 보이는 것으로도 확정). 그 밖의 네트워크와 전면·리워드·동영상은 변경이 없습니다. 노출 수치와 `onAdDisplayed()` 횟수가 이전과 달라질 수 있습니다.
+- Google App ID 누락처럼 광고 SDK에 요청을 보내지 못한 네트워크는 실패 집계에서 뺍니다(GMA NextGen·Pangle).
+- 직접 만든 네이티브 어댑터는 노출 시점에 `fireOnNativeAdShown()`을 호출해야 노출과 `onAdDisplayed()`가 나갑니다(`getNativeImpressionSource()`를 재정의하지 않은 경우).
+
+### 수정
+
+- 배너가 교체되는 사이에 이전 배너의 노출 판정이 새 배너의 노출로 집계되던 문제를 수정했습니다.
+- Interactive 게임 화면 상단 버튼(뒤로·일시정지·도움말)의 아이콘 위치와 바탕을 다듬었습니다.
+
+---
+
 ## v2.7.1 (2026-12-24)
 
 > 변경된 모듈만 개별 버전으로 배포됩니다(모듈별 버전 상이). 이 릴리스 시점의 BOM은 `admixer-bom:2026.12.02`입니다.
