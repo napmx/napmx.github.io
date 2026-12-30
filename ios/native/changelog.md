@@ -1,6 +1,21 @@
 # 릴리즈 노트
 
 
+## v2.8.0 (2026-12-30)
+
+- 배너·네이티브 광고의 노출 기준 변경
+   - 네트워크 SDK 가 노출을 알려 주는 광고는 **그 SDK 가 노출을 알려 줄 때만** 노출로 집계하고 `onSuccessShowBanner`·`onSuccessShowNative` 를 전달합니다 (이전에는 광고 영역이 50% 이상 보이는 것으로도 확정)
+   - 대상: 배너 — Google·Pangle·Naver·Moloco·AdFit, 네이티브 — Google·Pangle·Naver·nap mx·AdFit. AdFit 은 AdFitSDK 3.22.2 이상일 때 적용됩니다
+   - 그 밖의 네트워크와 전면·리워드·동영상은 변경이 없습니다. 노출 수치와 콜백 횟수가 이전과 달라질 수 있습니다
+   - 배너 자동갱신 주기는 이전과 같습니다
+- 코드 변경 없이 업데이트할 수 있습니다
+- 어댑터 버전 업데이트
+   - AdMixerMediationAdFit v2.1.0 — AdFitSDK 3.22.2 이상에서 AdFit 의 노출 콜백으로 노출을 집계 (**Mediation v2.8.0 이상**)
+   - AdMixerMediationUnityAds v1.2.0 — Unity 공식 Swift 패키지(`Unity-Ads-Swift-Package`)를 사용하며 UnityAds 허용 범위를 **`4.16.5` 이상 `4.23` 미만**으로 넓혔습니다 (기존 `4.16.4` 고정, Mediation v2.4.2 이상)
+      - 앱에서 `AdMixerMediation` 과 `UnityAds` 를 한 파일에 함께 import 하고 `BannerAd`·`InterstitialAd` 를 모듈 이름 없이 쓰면 UnityAds 4.17.0 ~ 4.18.1 에서 컴파일되지 않습니다. `AdMixerMediation.BannerAd` 처럼 모듈 이름을 붙이거나 UnityAds 4.19.0 이상을 사용하세요
+
+---
+
 ## v2.7.0 (2026-12-15)
 
 - **SPM 으로만 제공합니다.** CocoaPods 는 v2.6.1 이 마지막입니다
